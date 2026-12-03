@@ -167,8 +167,44 @@
   footer a:hover{color:#E9C767}
   .f-bottom{border-top:1px solid #2A2A2A;margin-top:24px;padding-top:15px;text-align:center;font-size:12.8px}
   .f-bottom b{color:#E9C767}
-  .reveal{opacity:0;transform:translateY(16px);transition:.6s ease}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.32,1)}
   .reveal.in{opacity:1;transform:none}
+  /* ===== Effects pack ===== */
+  #progress{position:fixed;top:0;right:0;height:3.5px;background:linear-gradient(90deg,var(--gold),var(--red));width:0;z-index:200;transition:width .12s linear}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09)}}
+  .hero .ph img{animation:kenburns 9s ease-in-out infinite alternate}
+  @keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .mast img{animation:riseIn .8s ease both}
+  .mast h1{animation:riseIn .8s .12s ease both;background:linear-gradient(100deg,var(--ink) 40%,var(--gold) 50%,var(--ink) 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:riseIn .8s .12s ease both,shine 6s 1.2s linear infinite}
+  @keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+  .hero .reveal{animation:riseIn .9s .2s ease both}
+  .card{position:relative}
+  .card img{transition:transform .6s cubic-bezier(.22,.8,.32,1)}
+  .card:hover img{transform:scale(1.07)}
+  .card::after{content:'';position:absolute;bottom:0;right:0;height:3.5px;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .45s ease}
+  .card:hover::after{width:100%}
+  .shead h3{position:relative}
+  .shead h3::after{content:'';position:absolute;bottom:-2.5px;right:0;height:2.5px;width:0;background:var(--red);transition:width 1s ease}
+  .shead.in h3::after{width:100%}
+  .grow{transition:background .25s,padding-right .25s}
+  .grow:hover{padding-right:14px}
+  .grow .arr{transition:transform .3s}
+  .grow:hover .arr{transform:translateX(-5px)}
+  .feat-leader,.lrow{transition:transform .35s ease,box-shadow .35s ease}
+  .feat-leader:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(20,20,20,.12)}
+  .lrow:hover{transform:translateX(-6px)}
+  .ax{transition:background .25s}
+  .ax:hover{background:var(--card)}
+  .ax:hover .n{color:var(--red);transform:scale(1.15)}
+  .ax .n{transition:.3s}
+  #modal .mbox{transform:translateY(22px) scale(.97);opacity:0;transition:.38s cubic-bezier(.22,.8,.32,1)}
+  #modal.open .mbox{transform:none;opacity:1}
+  #toTop{position:fixed;bottom:20px;inset-inline-start:20px;width:46px;height:46px;border-radius:50%;border:none;background:var(--red);color:#fff;font-size:19px;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.35s;z-index:90}
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{background:var(--red2);transform:translateY(-3px)}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .mbanner .lg{animation:floaty 3.4s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
   /* dark mode */
   html[data-theme="dark"]{--paper:#101318;--card:#171C24;--ink:#EDEAE2;--muted:#9AA3AF;--line:#2A2F38;--line2:#232830}
   html[data-theme="dark"] nav.main{background:var(--paper)}
@@ -178,6 +214,8 @@
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<button id="toTop" title="العودة للأعلى">↑</button>
 
 <div class="topbar">
   <div class="wrap">
@@ -241,10 +279,10 @@
     <div class="shead reveal"><div class="k">تعريف</div><h3>عن الحزب <small>النشأة والرؤية</small></h3></div>
     <p class="reveal">أُعلن تدشين <b>حزب الجبهة الوطنية</b> في <b>30 ديسمبر 2024</b> من العاصمة الإدارية الجديدة، ووافقت لجنة شؤون الأحزاب السياسية على تأسيسه رسميًا ونُشر القرار في <b>الجريدة الرسمية في فبراير 2025</b>. يضم الحزب نخبة وطنية من الوزراء السابقين والبرلمانيين والأكاديميين والشباب والمرأة وذوي الهمم، ويؤمن بأن <b>إعلاء مصلحة الوطن والمواطن هي الغاية الأسمى</b>. رؤيتنا: حياة سياسية ناضجة تقوم على التعددية والحوار، وحزبٌ يكون منبرًا للأفكار البنّاءة وصوتًا لكل مصري.</p>
     <div class="stats">
-      <div class="stat"><b>2024</b><small>عام التأسيس</small></div>
-      <div class="stat"><b>27</b><small>أمانة محافظة</small></div>
-      <div class="stat"><b>54</b><small>عضوًا بالهيئة التأسيسية</small></div>
-      <div class="stat"><b>+5000</b><small>توكيل تأسيس</small></div>
+      <div class="stat"><b data-count="2024">0</b><small>عام التأسيس</small></div>
+      <div class="stat"><b data-count="27">0</b><small>أمانة محافظة</small></div>
+      <div class="stat"><b data-count="54">0</b><small>عضوًا بالهيئة التأسيسية</small></div>
+      <div class="stat"><b data-count="5000" data-prefix="+">0</b><small>توكيل تأسيس</small></div>
     </div>
   </div>
 </section>
@@ -496,6 +534,24 @@
 
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); }); }, {threshold: .08});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.grid, .dir, .axes, .lrows').forEach(function(p){
+    Array.prototype.forEach.call(p.children, function(ch, i){ ch.style.transitionDelay = (i % 6) * 0.08 + 's'; });
+  });
+  document.querySelectorAll('.shead').forEach(function(el){ io.observe(el); });
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10), prefix = el.getAttribute('data-prefix') || '', t0 = null;
+    function step(ts){ if (!t0) t0 = ts; var p = Math.min((ts - t0) / 1400, 1); var v = Math.round(target * (1 - Math.pow(1 - p, 3))); el.textContent = prefix + v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var cio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); } }); }, {threshold: .4});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+  var prog = document.getElementById('progress'), toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    toTop.classList.toggle('show', h.scrollTop > 600);
+  }, {passive: true});
+  toTop.addEventListener('click', function(){ window.scrollTo({top: 0, behavior: 'smooth'}); });
 
   document.getElementById('joinForm').addEventListener('submit', function(e){
     e.preventDefault();
